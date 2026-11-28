@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { aboutIntro, aboutParagraphs, developerInfo } from "../../lib/about";
 import { appCatalog } from "../../lib/apps";
+import ContactForm from "../../components/about/ContactForm";
 
 export const metadata: Metadata = {
   title: "About — CloudLab",
@@ -77,6 +78,16 @@ export default function AboutPage() {
             </dl>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 pb-20 sm:px-8">
+        <h2 className="text-[1.6rem] font-semibold tracking-[-0.03em] text-gray-950">
+          Contact Us
+        </h2>
+        <p className="mb-6 mt-2 text-base leading-7 text-gray-600">
+          Questions, feedback or support requests? Send us a message and we&apos;ll reply by email.
+        </p>
+        <ContactForm />
       </section>
     </main>
   );
