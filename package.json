@@ -8,7 +8,13 @@
     "start": "next start",
     "lint": "eslint",
     "extract-colors": "node scripts/extract-colors.mjs",
-    "serve": "npx serve@latest out"
+    "serve": "npx serve@latest out",
+    "cf:types": "wrangler types worker/worker-configuration.d.ts",
+    "cf:typecheck": "tsc -p worker/tsconfig.json",
+    "cf:dev": "npm run build && wrangler dev",
+    "cf:deploy": "npm run build && wrangler deploy",
+    "cf:migrate": "wrangler d1 migrations apply cloudlab-web-db --remote",
+    "cf:upload-media": "bash scripts/upload-media-r2.sh"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -21,12 +27,13 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "colorthief": "^2.4.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.2",
     "sharp": "^0.34.5",
     "svgo": "^4.0.1",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "colorthief": "^2.4.0"
+    "wrangler": "4.168.0"
   }
 }
