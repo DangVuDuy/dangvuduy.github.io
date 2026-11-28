@@ -27,7 +27,7 @@ export function HomeCTA({ appCount }: HomeCTAProps) {
                 Browse {appCount} apps
               </Link>
               <a
-                href="mailto:support@cloudlab.one"
+                href="mailto:admin@cloudlab.one"
                 className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-6 py-3.5 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:text-gray-950"
               >
                 Contact support

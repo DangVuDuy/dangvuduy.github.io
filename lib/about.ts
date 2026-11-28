@@ -30,5 +30,5 @@ export const developerInfo: DeveloperInfoItem[] = [
   { label: "Business Structure", value: "Independent, unincorporated development activity" },
   { label: "Location", value: "Vietnam" },
   { label: "Website", value: "https://cloudlab.one", href: "https://cloudlab.one" },
-  { label: "Contact", value: "support@cloudlab.one", href: "mailto:support@cloudlab.one" },
+  { label: "Contact", value: "admin@cloudlab.one", href: "mailto:admin@cloudlab.one" },
 ];

@@ -98,10 +98,10 @@ export default async function AppPrivacyPage({
                   protection practices, please contact us at:
                 </p>
                 <a
-                  href="mailto:support@cloudlab.one"
+                  href="mailto:admin@cloudlab.one"
                   className="mt-4 inline-flex rounded-full border border-gray-200 bg-white px-5 py-3 text-sm font-medium text-gray-950 transition-colors hover:border-gray-300"
                 >
-                  Email: support@cloudlab.one
+                  Email: admin@cloudlab.one
                 </a>
               </div>
             </section>

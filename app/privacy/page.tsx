@@ -43,7 +43,7 @@ export default function PrivacyPage() {
               items={[
                 "Each app can have different data access requirements depending on its features.",
                 "Use the app-specific policy pages below to review how a product accesses, uses, and protects user data.",
-                "Contact support@cloudlab.one if you need clarification about a specific app policy.",
+                "Contact admin@cloudlab.one if you need clarification about a specific app policy.",
               ]}
             />
           </div>

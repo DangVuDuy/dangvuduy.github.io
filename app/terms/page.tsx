@@ -43,7 +43,7 @@ export default function TermsPage() {
               items={[
                 "Each app can have different service rules based on the features it provides and the third-party services it integrates with.",
                 "Use the app-specific terms pages below to review how a product may be used and what responsibilities apply to the user.",
-                "Contact support@cloudlab.one if you need clarification about a specific app’s terms.",
+                "Contact admin@cloudlab.one if you need clarification about a specific app’s terms.",
               ]}
             />
           </div>

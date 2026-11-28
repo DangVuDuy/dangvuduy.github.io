@@ -35,7 +35,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How do I contact support?",
         answer:
-          "Email support@cloudlab.one. Include the app name, your device model, and the OS version so we can help faster.",
+          "Email admin@cloudlab.one. Include the app name, your device model, and the OS version so we can help faster.",
       },
     ],
   },
