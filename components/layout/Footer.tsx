@@ -52,10 +52,10 @@ export function Footer() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="mailto:support@cloudlab.one"
+                href="mailto:admin@cloudlab.one"
                 className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-medium text-gray-950 transition-transform hover:-translate-y-0.5"
               >
-                support@cloudlab.one
+                admin@cloudlab.one
               </a>
             </div>
           </div>
@@ -147,7 +147,7 @@ export function Footer() {
           <p>© {year} CloudLab. All rights reserved.</p>
           <div className="flex flex-wrap gap-4">
             <a
-              href="mailto:support@cloudlab.one"
+              href="mailto:admin@cloudlab.one"
               className="transition-colors hover:text-white/70"
             >
               Support

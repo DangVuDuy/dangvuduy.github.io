@@ -153,7 +153,7 @@ export const appPrivacyPolicies: Record<string, AppPrivacyPolicy> = {
           "Sign out of any provider from the Cloud tab in the app. This removes that provider’s credentials from your device and, for Box, requests deletion of your stored credentials from our backend.",
           "Revoke Cloud Music’s access at any time from your account settings on the provider’s website (Google, Dropbox, Box, Microsoft, or pCloud).",
           "Uninstalling the app deletes all locally stored data, including imported audio files and stored credentials.",
-          "To request deletion of any data associated with you, contact us at support@cloudlab.one.",
+          "To request deletion of any data associated with you, contact us at admin@cloudlab.one.",
         ],
       },
       {

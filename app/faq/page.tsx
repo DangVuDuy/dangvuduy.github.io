@@ -106,10 +106,10 @@ export default function FAQPage() {
               .
             </p>
             <a
-              href="mailto:support@cloudlab.one"
+              href="mailto:admin@cloudlab.one"
               className="mt-5 inline-flex items-center justify-center rounded-full bg-gray-950 px-6 py-3 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
             >
-              support@cloudlab.one
+              admin@cloudlab.one
             </a>
           </div>
         </div>

@@ -189,7 +189,7 @@ export function Navbar() {
               </div>
 
               <a
-                href="mailto:support@cloudlab.one"
+                href="mailto:admin@cloudlab.one"
                 className="rounded-full px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-950"
               >
                 Support
@@ -345,7 +345,7 @@ export function Navbar() {
                   </Link>
                 ))}
                 <a
-                  href="mailto:support@cloudlab.one"
+                  href="mailto:admin@cloudlab.one"
                   className="rounded-2xl px-4 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-950/5 hover:text-gray-950"
                   onClick={() => setIsOpen(false)}
                 >

@@ -140,10 +140,10 @@ export default async function CloudMusicDeleteAccountPage() {
                   If you need help with account disconnection or data deletion, contact us at:
                 </p>
                 <a
-                  href="mailto:support@cloudlab.one"
+                  href="mailto:admin@cloudlab.one"
                   className="mt-5 inline-flex items-center justify-center rounded-xl bg-gray-950 px-5 py-3.5 text-sm font-semibold text-white shadow-md transition-transform hover:-translate-y-0.5"
                 >
-                  support@cloudlab.one
+                  admin@cloudlab.one
                 </a>
               </div>
             </section>
