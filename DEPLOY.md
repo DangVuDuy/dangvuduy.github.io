@@ -1,108 +1,97 @@
-# Deploy to GitHub Pages
+# Deploy to Cloudflare Workers
 
-This project is configured for static export and GitHub Pages.
+`cloudlab.one` and `www.cloudlab.one` are served by the Cloudflare Worker `cloudlab-web`.
 
 Relevant files:
-- [next.config.ts](/Users/duydang/Desktop/MyProject_Dev/AI/workspace/cloudlab-apps/next.config.ts)
-- [.github/workflows/deploy-pages.yml](/Users/duydang/Desktop/MyProject_Dev/AI/workspace/cloudlab-apps/.github/workflows/deploy-pages.yml)
-- [public/CNAME](/Users/duydang/Desktop/MyProject_Dev/AI/workspace/cloudlab-apps/public/CNAME)
-- [public/.nojekyll](/Users/duydang/Desktop/MyProject_Dev/AI/workspace/cloudlab-apps/public/.nojekyll)
+- `wrangler.jsonc` — Worker config: static assets, custom domains, D1, R2, email binding
+- `worker/index.ts` — Worker code for `/api/*` and `/media/*`
+- `migrations/` — D1 schema and seed data
+- `scripts/upload-media-r2.sh` — uploads `public/apps/**` to R2
+- `.github/workflows/deploy-cloudflare.yml` — CI deploy on push to `main`
 
-## Current setup
+## How it works
 
-- Static export is enabled with `output: "export"`.
-- Production build outputs to `out/`.
-- GitHub Pages deploy is handled by GitHub Actions.
-- Custom domain is set to `cloudlab.one`.
+- `npm run build` creates a static export (`output: "export"`) in `out/`.
+- `out/` is served as Workers Static Assets. Static pages never run Worker code.
+- Only `/api/*` and `/media/*` run the Worker (`run_worker_first`):
 
-## Recommended deploy target
+| Route | Backend |
+|---|---|
+| `GET /api/apps` | D1 `cloudlab-web-db`, table `apps` |
+| `POST /api/contact` | inserts into D1 `contact_messages`, then emails `admin@cloudlab.one` |
+| `GET /api/health` | checks D1 and R2 |
+| `GET /media/<key>` | R2 bucket `cloudlab-web-assets` |
 
-Use the repository:
+Cloudflare resources (account `bd8a0121558efc646ea5822b43391f31`):
+- D1: `cloudlab-web-db`
+- R2: `cloudlab-web-assets`
+- Email Sending: sender domain `notify.cloudlab.one`. On Workers Free, the recipient
+  (`admin@cloudlab.one`) must be a verified destination address in Email Routing.
+- DNS: zone `cloudlab.one` on Cloudflare. Mail is Zoho (MX/SPF at the apex) — do not touch those records.
 
-- `DangVuDuy/dangvuduy.github.io`
+## Normal deploy
 
-That repo is already suitable for serving `https://cloudlab.one/`.
+Open a PR and merge into `main`. GitHub Actions then runs:
 
-## First-time replacement of the old site
+1. `npm ci`
+2. `npm run build`
+3. `wrangler d1 migrations apply cloudlab-web-db --remote`
+4. `wrangler deploy`
 
-1. Clone the GitHub Pages repository:
+It needs the repository secret `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers"
+plus D1 Edit and Email Sending Edit, scoped to the account and the `cloudlab.one` zone).
+The workflow can also be started manually (`workflow_dispatch`).
 
-```bash
-git clone git@github.com:DangVuDuy/dangvuduy.github.io.git
-cd dangvuduy.github.io
-```
-
-2. Create a backup branch for the old site:
-
-```bash
-git checkout -b backup-old-site
-git push -u origin backup-old-site
-git checkout main
-```
-
-3. Replace the old site contents with this project:
-
-- Copy all files from:
-  - `/Users/duydang/Desktop/MyProject_Dev/AI/workspace/cloudlab-apps`
-- Into the cloned `dangvuduy.github.io` repository
-
-Important:
-- Keep `.github/workflows/deploy-pages.yml`
-- Keep `public/CNAME`
-- Keep `public/.nojekyll`
-
-4. Commit and push:
+## Manual deploy from a local machine
 
 ```bash
-git add .
-git commit -m "Replace legacy site with CloudLab Next.js site"
-git push origin main
+npx wrangler login      # once
+npm run cf:deploy       # build + wrangler deploy
 ```
 
-5. In GitHub repository settings:
+Other scripts:
 
-- Open `Settings -> Pages`
-- Set `Source` to `GitHub Actions`
-- Confirm custom domain is `cloudlab.one`
+| Script | Purpose |
+|---|---|
+| `npm run cf:dev` | build, then run the Worker locally with `wrangler dev` |
+| `npm run cf:types` | regenerate `worker/worker-configuration.d.ts` after changing `wrangler.jsonc` |
+| `npm run cf:typecheck` | type-check the Worker |
+| `npm run cf:migrate` | apply D1 migrations to the remote database |
+| `npm run cf:upload-media` | upload `public/apps/**` to R2 |
 
-After that, each push to `main` will rebuild and redeploy the site.
+## Changing data
 
-## Normal deploy workflow
+- Page content lives in `lib/*.ts`. `/api/apps` reads D1, which is seeded by
+  `migrations/0001_init.sql`. If app data changes, add a new migration
+  (`migrations/000N_<name>.sql`) so the API stays in sync; CI applies it on merge.
+- Never edit an applied migration.
+- New or changed images in `public/apps/` must also be uploaded to R2: `npm run cf:upload-media`.
 
-From the Pages repository:
+## Contact messages
+
+Read submissions:
 
 ```bash
-npm ci
-npm run lint
-npm run build
-git add .
-git commit -m "Update site"
-git push origin main
+npx wrangler d1 execute cloudlab-web-db --remote \
+  --command "SELECT id, name, email, topic, created_at FROM contact_messages ORDER BY id DESC LIMIT 20"
 ```
-
-GitHub Actions will:
-- install dependencies
-- run `next build`
-- upload `out/`
-- deploy to GitHub Pages
 
 ## Local verification
 
-Run:
-
 ```bash
 npm ci
 npm run lint
 npm run build
+npm run cf:typecheck
 ```
 
-Expected output:
-- static pages generated into `out/`
-- `out/CNAME` exists
-- `out/.nojekyll` exists
+After deploy, check `https://cloudlab.one/api/health` returns `{"status":"ok", ...}`.
 
-## Notes
+## Rollback
 
-- This repository currently has no Git remote configured locally, so do not assume `git push` from this working directory will update GitHub.
-- The safest workflow is to clone `dangvuduy.github.io`, replace its contents with this project, then push from that clone.
-- If Google Fonts fail during local build because of network restrictions, GitHub Actions should still be able to build in GitHub's environment.
+```bash
+npx wrangler deployments list
+npx wrangler rollback <version-id>
+```
+
+Rollback only reverts Worker code and static assets, not D1 data or migrations.
