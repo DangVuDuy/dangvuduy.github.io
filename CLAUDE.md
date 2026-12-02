@@ -2,16 +2,27 @@
 
 ## Project
 Landing site giới thiệu 2 iOS app: Cloud Music và VideoXpert.
-Next.js 14 App Router + Tailwind CSS. Static export, deploy Vercel.
+Next.js App Router + Tailwind CSS. Static export (`out/`), served by a Cloudflare Worker
+on cloudlab.one. Deploy: merge vào `main` → GitHub Actions tự deploy. Chi tiết trong DEPLOY.md.
 
 ## Routes
 / → homepage (app showcase, ngắn gọn)
 /apps/cloud-music → detail landing page
 /apps/videoxpert → detail landing page
+/about → giới thiệu + form liên hệ (components/about/ContactForm.tsx)
+/api/apps, /api/contact, /api/health, /media/* → Worker (worker/index.ts)
 
 ## Data
-Toàn bộ content nằm trong lib/apps.ts — không có CMS, không có API.
-Sửa content → sửa file này.
+- Content của các trang nằm trong lib/*.ts (apps, about, faq, privacy…) — không có CMS.
+- /api/apps đọc D1 `cloudlab-web-db`, seed bằng migrations/. Đổi data app → thêm migration mới,
+  không sửa migration đã apply.
+- /media/* đọc R2 `cloudlab-web-assets`. Thêm/sửa ảnh → chạy `npm run cf:upload-media`.
+- Form liên hệ lưu vào D1 `contact_messages` và gửi email về admin@cloudlab.one.
+
+## Worker
+- Code: worker/index.ts, config: wrangler.jsonc
+- Đổi wrangler.jsonc → chạy `npm run cf:types`, rồi `npm run cf:typecheck`.
+- Không dùng thư viện ngoài trong Worker nếu Web API có sẵn đủ dùng.
 
 ## Styling
 - Design tokens trong tailwind.config.ts và globals.css
